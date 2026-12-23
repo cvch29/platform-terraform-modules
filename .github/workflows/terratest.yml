@@ -1,0 +1,30 @@
+name: terratest
+
+on:
+  schedule:
+    - cron: "0 7 * * 6"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "fast = sin AKS · full = todo"
+        type: choice
+        options: [fast, full]
+        default: fast
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  terratest:
+    name: Terratest
+    if: github.event_name == 'workflow_dispatch' || vars.TERRATEST_ENABLED == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: cvch29/platform-workflows/.github/workflows/platform-terraform-test.yml@main
+    with:
+      suite: ${{ inputs.suite || 'full' }}
+      aks-admin-group: ${{ vars.TERRATEST_AKS_ADMIN_GROUP }}
+    secrets:
+      TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}

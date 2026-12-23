@@ -1,0 +1,36 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión X.Y.Z (sin v)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    permissions:
+      contents: read
+    uses: cvch29/platform-workflows/.github/workflows/platform-terraform-ci.yml@main
+    with:
+      root: modules
+      docs: true
+      terratest-directory: test
+
+  release:
+    name: Release
+    needs: ci
+    permissions:
+      contents: write
+    uses: cvch29/platform-workflows/.github/workflows/platform-tag-release.yml@main
+    with:
+      version: ${{ inputs.version }}
