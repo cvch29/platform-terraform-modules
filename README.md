@@ -22,7 +22,7 @@ Módulos de Terraform de Azure, seguros por defecto y versionados con un tag par
 
 ```hcl
 module "key_vault" {
-  source = "git::https://github.com/cvch29/platform-terraform-modules.git//modules/key-vault?ref=v1.0.0"
+  source = "git::https://github.com/cvch29/platform-terraform-modules.git//modules/key-vault?ref=main"
 
   name                = "kv-miorg-dev"
   resource_group_name = azurerm_resource_group.this.name
@@ -31,7 +31,7 @@ module "key_vault" {
 }
 ```
 
-Siempre con `?ref=vX.Y.Z`; Renovate propone las versiones nuevas. Las variables están en el README de cada módulo (`modules/<módulo>/README.md`). Terraform ≥ 1.9 y azurerm 5.16 o superior.
+Por ahora con `?ref=main` (aún sin tags); al publicar versiones, fijar `?ref=vX.Y.Z` y Renovate propone las nuevas. Las variables están en el README de cada módulo (`modules/<módulo>/README.md`). Terraform ≥ 1.9 y azurerm 5.16 o superior.
 
 ## Cambiar un módulo
 
