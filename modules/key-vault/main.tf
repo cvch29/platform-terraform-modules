@@ -7,11 +7,11 @@ resource "azurerm_key_vault" "this" {
   rbac_authorization_enabled    = true
   purge_protection_enabled      = true
   soft_delete_retention_days    = 90
-  public_network_access_enabled = length(var.allowed_ip_ranges) > 0
+  public_network_access_enabled = var.public_network_access || length(var.allowed_ip_ranges) > 0
   tags                          = var.tags
 
   network_acls {
-    default_action = "Deny"
+    default_action = var.public_network_access ? "Allow" : "Deny"
     bypass         = "AzureServices"
     ip_rules       = var.allowed_ip_ranges
   }

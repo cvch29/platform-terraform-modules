@@ -15,6 +15,17 @@ run "cerrado_por_defecto" {
   }
 }
 
+run "publico" {
+  command = plan
+  variables {
+    public_network_access = true
+  }
+  assert {
+    condition     = azurerm_key_vault.this.public_network_access_enabled && azurerm_key_vault.this.network_acls[0].default_action == "Allow"
+    error_message = "public_network_access debe abrir el vault a cualquier IP."
+  }
+}
+
 run "private_endpoint" {
   command = plan
   variables {

@@ -29,6 +29,13 @@ variable "tenant_id" {
   type        = string
 }
 
+variable "public_network_access" {
+  description = "Acceso público desde cualquier IP (solo para pruebas). false = solo private endpoint y allowed_ip_ranges."
+  type        = bool
+  default     = false
+  nullable    = false
+}
+
 variable "allowed_ip_ranges" {
   description = "IPs o CIDR públicos con acceso. Vacío = solo private endpoint."
   type        = list(string)
