@@ -25,12 +25,12 @@ variable "tags" {
 }
 
 variable "sku" {
-  description = "Standard | Premium."
+  description = "Basic | Standard | Premium."
   type        = string
   default     = "Standard"
   validation {
-    condition     = contains(["Standard", "Premium"], var.sku)
-    error_message = "sku: Standard | Premium."
+    condition     = contains(["Basic", "Standard", "Premium"], var.sku)
+    error_message = "sku: Basic | Standard | Premium."
   }
 }
 

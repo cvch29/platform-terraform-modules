@@ -28,10 +28,31 @@ run "con_red" {
   }
 }
 
+run "consumo" {
+  command = plan
+  variables {
+    sku_name                   = "Consumption_0"
+    log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/log"
+  }
+  assert {
+    condition     = azurerm_api_management.this.virtual_network_type == "None" && length(azurerm_monitor_diagnostic_setting.this) == 0
+    error_message = "Consumption va sin VNet ni diagnóstico en Log Analytics."
+  }
+}
+
+run "consumo_sin_red" {
+  command = plan
+  variables {
+    sku_name  = "Consumption_0"
+    subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/v/subnets/s"
+  }
+  expect_failures = [azurerm_api_management.this]
+}
+
 run "sku_invalido" {
   command = plan
   variables {
-    sku_name = "Consumption_0"
+    sku_name = "Free_1"
   }
   expect_failures = [var.sku_name]
 }

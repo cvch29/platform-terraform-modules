@@ -21,12 +21,12 @@ variable "tags" {
 }
 
 variable "sku_name" {
-  description = "EP1-EP3 (Elastic Premium) o P0v3… (dedicado)."
+  description = "Y1 (Consumption), B1-B3, S1-S3, EP1-EP3 (Elastic Premium) o P0v3… (dedicado). Los slots requieren S1 o superior."
   type        = string
   default     = "EP1"
   validation {
-    condition     = can(regex("^(EP[1-3]|P[0-3]v[34])$", var.sku_name))
-    error_message = "sku_name: EP1-EP3 o P0v3-P3v4."
+    condition     = can(regex("^(Y1|B[1-3]|S[1-3]|EP[1-3]|P[0-3]v[34])$", var.sku_name))
+    error_message = "sku_name: Y1, B1-B3, S1-S3, EP1-EP3 o P0v3-P3v4."
   }
 }
 

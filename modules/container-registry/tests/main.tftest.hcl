@@ -14,6 +14,17 @@ run "sin_admin" {
   }
 }
 
+run "basic" {
+  command = plan
+  variables {
+    sku = "Basic"
+  }
+  assert {
+    condition     = azurerm_container_registry.this.sku == "Basic" && azurerm_container_registry.this.zone_redundancy_enabled == false
+    error_message = "Basic sin redundancia de zona."
+  }
+}
+
 run "replicas_exigen_premium" {
   command = plan
   variables {

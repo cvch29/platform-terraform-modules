@@ -16,14 +16,14 @@
 | <a name="input_max_pods"></a> [max\_pods](#input\_max\_pods) | Pods por nodo. | `number` | `110` | no |
 | <a name="input_name"></a> [name](#input\_name) | Nombre del recurso. | `string` | n/a | yes |
 | <a name="input_network_policy"></a> [network\_policy](#input\_network\_policy) | calico \| cilium \| azure. | `string` | `"calico"` | no |
-| <a name="input_node_pools"></a> [node\_pools](#input\_node\_pools) | Node pools de usuario por nombre (minúsculas, hasta 9 caracteres). | <pre>map(object({<br/>    vm_size = string<br/>    min     = number<br/>    max     = number<br/>    spot    = optional(bool, false)<br/>    labels  = optional(map(string), {})<br/>    taints  = optional(list(string), [])<br/>  }))</pre> | n/a | yes |
+| <a name="input_node_pools"></a> [node\_pools](#input\_node\_pools) | Node pools de usuario por nombre (minúsculas, hasta 9 caracteres). | <pre>map(object({<br/>    vm_size         = string<br/>    min             = number<br/>    max             = number<br/>    spot            = optional(bool, false)<br/>    labels          = optional(map(string), {})<br/>    taints          = optional(list(string), [])<br/>    os_disk_size_gb = optional(number)<br/>  }))</pre> | n/a | yes |
 | <a name="input_pod_cidr"></a> [pod\_cidr](#input\_pod\_cidr) | CIDR de pods (overlay). | `string` | `"192.168.0.0/16"` | no |
 | <a name="input_private_cluster_enabled"></a> [private\_cluster\_enabled](#input\_private\_cluster\_enabled) | API server privado (requiere runners propios en la VNet). | `bool` | `false` | no |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group existente. | `string` | n/a | yes |
 | <a name="input_service_cidr"></a> [service\_cidr](#input\_service\_cidr) | CIDR de Services. | `string` | `"172.16.0.0/16"` | no |
 | <a name="input_sku_tier"></a> [sku\_tier](#input\_sku\_tier) | Free \| Standard (SLA) \| Premium (LTS). | `string` | `"Standard"` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Subnet de los nodos. | `string` | n/a | yes |
-| <a name="input_system_pool"></a> [system\_pool](#input\_system\_pool) | Node pool de sistema. | <pre>object({<br/>    vm_size = string<br/>    min     = number<br/>    max     = number<br/>  })</pre> | n/a | yes |
+| <a name="input_system_pool"></a> [system\_pool](#input\_system\_pool) | Node pool de sistema. os\_disk\_size\_gb null = el predeterminado de AKS (128 GB). | <pre>object({<br/>    vm_size         = string<br/>    min             = number<br/>    max             = number<br/>    os_disk_size_gb = optional(number)<br/>  })</pre> | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Etiquetas. | `map(string)` | `{}` | no |
 | <a name="input_tenant_id"></a> [tenant\_id](#input\_tenant\_id) | Tenant de Entra ID. | `string` | n/a | yes |
 | <a name="input_zones"></a> [zones](#input\_zones) | Zonas de disponibilidad. | `list(string)` | <pre>[<br/>  "1",<br/>  "2",<br/>  "3"<br/>]</pre> | no |

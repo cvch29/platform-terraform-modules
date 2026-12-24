@@ -31,16 +31,12 @@ variable "publisher_email" {
 }
 
 variable "sku_name" {
-  description = "SKU_capacidad: Developer_1 (sin SLA), StandardV2_1, Premium_1…"
+  description = "SKU_capacidad: Consumption_0 (pago por uso, sin VNet ni logs en Log Analytics), Developer_1 (sin SLA), StandardV2_1, Premium_1…"
   type        = string
   default     = "Developer_1"
   validation {
-    condition     = can(regex("^(Developer_1|Basic_[1-2]|Standard_[1-4]|Premium_[0-9]+|BasicV2_[0-9]+|StandardV2_[0-9]+|PremiumV2_[0-9]+)$", var.sku_name))
+    condition     = can(regex("^(Consumption_0|Developer_1|Basic_[1-2]|Standard_[1-4]|Premium_[0-9]+|BasicV2_[0-9]+|StandardV2_[0-9]+|PremiumV2_[0-9]+)$", var.sku_name))
     error_message = "sku_name inválido."
-  }
-  validation {
-    condition     = !startswith(var.sku_name, "Consumption")
-    error_message = "Consumption no admite integración de red."
   }
 }
 

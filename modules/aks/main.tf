@@ -56,6 +56,7 @@ resource "azurerm_kubernetes_cluster" "this" {
   default_node_pool {
     name                         = "system"
     vm_size                      = var.system_pool.vm_size
+    os_disk_size_gb              = var.system_pool.os_disk_size_gb
     vnet_subnet_id               = var.subnet_id
     auto_scaling_enabled         = true
     min_count                    = var.system_pool.min
@@ -141,6 +142,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "this" {
   vnet_subnet_id              = var.subnet_id
   mode                        = "User"
   vm_size                     = each.value.vm_size
+  os_disk_size_gb             = each.value.os_disk_size_gb
   auto_scaling_enabled        = true
   min_count                   = each.value.min
   max_count                   = each.value.max

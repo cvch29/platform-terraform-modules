@@ -12,7 +12,7 @@
 | <a name="input_publisher_email"></a> [publisher\_email](#input\_publisher\_email) | Correo de contacto. | `string` | n/a | yes |
 | <a name="input_publisher_name"></a> [publisher\_name](#input\_publisher\_name) | Organización que publica las APIs. | `string` | n/a | yes |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group existente. | `string` | n/a | yes |
-| <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | SKU\_capacidad: Developer\_1 (sin SLA), StandardV2\_1, Premium\_1… | `string` | `"Developer_1"` | no |
+| <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | SKU\_capacidad: Consumption\_0 (pago por uso, sin VNet ni logs en Log Analytics), Developer\_1 (sin SLA), StandardV2\_1, Premium\_1… | `string` | `"Developer_1"` | no |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | Subnet de integración. null = sin VNet. | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Etiquetas. | `map(string)` | `{}` | no |
 | <a name="input_virtual_network_type"></a> [virtual\_network\_type](#input\_virtual\_network\_type) | External \| Internal (con subnet\_id). | `string` | `"External"` | no |

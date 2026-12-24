@@ -12,7 +12,7 @@
 | <a name="input_push_principal_ids"></a> [push\_principal\_ids](#input\_push\_principal\_ids) | Identidades con AcrPush, por nombre. | `map(string)` | `{}` | no |
 | <a name="input_replica_locations"></a> [replica\_locations](#input\_replica\_locations) | Regiones de réplica (Premium). | `set(string)` | `[]` | no |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group existente. | `string` | n/a | yes |
-| <a name="input_sku"></a> [sku](#input\_sku) | Standard \| Premium. | `string` | `"Standard"` | no |
+| <a name="input_sku"></a> [sku](#input\_sku) | Basic \| Standard \| Premium. | `string` | `"Standard"` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Etiquetas. | `map(string)` | `{}` | no |
 
 ## Outputs

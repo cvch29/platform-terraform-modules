@@ -1,3 +1,7 @@
+locals {
+  consumption = startswith(var.sku_name, "Consumption")
+}
+
 resource "azurerm_api_management" "this" {
   name                          = var.name
   resource_group_name           = var.resource_group_name
@@ -21,7 +25,7 @@ resource "azurerm_api_management" "this" {
   }
 
   dynamic "security" {
-    for_each = strcontains(var.sku_name, "V2_") ? [] : [1]
+    for_each = strcontains(var.sku_name, "V2_") || local.consumption ? [] : [1]
     content {
       backend_ssl30_enabled      = false
       backend_tls10_enabled      = false
@@ -42,6 +46,10 @@ resource "azurerm_api_management" "this" {
   lifecycle {
     prevent_destroy = true
     ignore_changes  = [hostname_configuration]
+    precondition {
+      condition     = !local.consumption || var.subnet_id == null
+      error_message = "Consumption no admite integración de red: subnet_id debe ser null."
+    }
   }
 }
 
@@ -58,7 +66,7 @@ resource "azurerm_api_management_logger" "app_insights" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "this" {
-  count                      = var.log_analytics_workspace_id == null ? 0 : 1
+  count                      = var.log_analytics_workspace_id == null || local.consumption ? 0 : 1
   name                       = "platform"
   target_resource_id         = azurerm_api_management.this.id
   log_analytics_workspace_id = var.log_analytics_workspace_id
